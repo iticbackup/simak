@@ -1,0 +1,367 @@
+@extends('layouts.backend.v2.app')
+@section('title')
+    Izin Absensi
+@endsection
+@section('content')
+    <div class="page-header animate-slideInUp mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+            <div class="breadcrumb flex items-center gap-2 text-xs font-medium text-slate-500 mb-1">
+                <a href="{{ route('v2.dashboard') }}" class="hover:text-blue-600 transition-colors">Dashboard</a>
+                <span class="sep text-slate-300">/</span>
+                <span class="current text-blue-600 font-semibold">Izin Absensi</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <div
+                    class="p-2.5 bg-gradient-to-br from-blue-600 to-indigo-600 text-white rounded-xl shadow-md shadow-blue-500/20">
+                    <i class="fa-solid fa-calendar-check text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="page-title text-2xl font-bold text-slate-800 tracking-tight">Izin Absensi</h1>
+                    <p class="text-xs text-slate-500 mt-0.5">Kelola siklus absensi karyawan dan validasi status absensi
+                        karyawan.</p>
+                </div>
+            </div>
+        </div>
+        <div class="page-header-actions">
+            <button type="button" onclick="window.location.href='{{ route('b_ijinAbsenPeriod') }}'"
+                class="inline-flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-sm font-semibold rounded-xl shadow-lg shadow-blue-500/30 transition-all duration-200 transform hover:-translate-y-0.5 cursor-pointer">
+                <i class="fas fa-angle-left"></i>
+                <span>Back</span>
+            </button>
+        </div>
+    </div>
+    <div class="bg-white rounded-2xl shadow-xl shadow-slate-200/60 border border-slate-200/80 overflow-hidden">
+        <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <!-- Search Input Global -->
+            <div class="relative w-full sm:w-80">
+                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                    <i class="fa-solid fa-magnifying-glass text-sm"></i>
+                </span>
+                <input type="text" id="search-input" oninput="handleSearch()" placeholder="Cari global semua kolom..."
+                    class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all">
+            </div>
+            <!-- Per Page Dropdown -->
+            <div class="flex items-center space-x-2 text-sm text-slate-500 w-full sm:w-auto justify-end">
+                <span>Tampilkan</span>
+                <select id="per-page-select" onchange="changePerPage()"
+                    class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20">
+                    <option value="5">5</option>
+                    <option value="10" selected>10</option>
+                    <option value="25">25</option>
+                    <option value="50">50</option>
+                </select>
+                <span>data</span>
+            </div>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr
+                        class="bg-slate-50/70 border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                        <th class="py-3.5 px-6">No. ID</th>
+                        <th class="py-3.5 px-6">Tanggal Buat</th>
+                        <th class="py-3.5 px-6">Nama</th>
+                        <th class="py-3.5 px-6">Jabatan</th>
+                        <th class="py-3.5 px-6">Unit Kerja</th>
+                        <th class="py-3.5 px-6">Kategori Izin</th>
+                        <th class="py-3.5 px-6">Status</th>
+                        <th class="py-3.5 px-6 text-center">Action</th>
+                    </tr>
+                    <!-- Baris Filter Kolom di dalam THEAD -->
+                    <tr class="bg-slate-100/70 border-b border-slate-200 text-xs">
+                        <th class="py-2 px-4">
+                            <input type="text" id="filter-id" oninput="renderTable()" placeholder="No. ID..."
+                                class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-normal focus:outline-none focus:ring-1 focus:ring-blue-500">
+                        </th>
+                        <th class="py-2 px-4">
+                            <input type="text" id="filter-tanggal" oninput="renderTable()" placeholder="Filter Tgl..."
+                                class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-normal focus:outline-none focus:ring-1 focus:ring-blue-500">
+                        </th>
+                        <th class="py-2 px-4">
+                            <input type="text" id="filter-nama" oninput="renderTable()" placeholder="Filter Nama..."
+                                class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-normal focus:outline-none focus:ring-1 focus:ring-blue-500">
+                        </th>
+                        <th class="py-2 px-4">
+                            <input type="text" id="filter-jabatan" oninput="renderTable()"
+                                placeholder="Filter Jabatan..."
+                                class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-normal focus:outline-none focus:ring-1 focus:ring-blue-500">
+                        </th>
+                        <th class="py-2 px-4">
+                            <input type="text" id="filter-unit" oninput="renderTable()" placeholder="Filter Unit..."
+                                class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-normal focus:outline-none focus:ring-1 focus:ring-blue-500">
+                        </th>
+                        <th class="py-2 px-4">
+                            <select id="filter-kategori" onchange="renderTable()"
+                                class="w-full px-2 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-normal focus:outline-none focus:ring-1 focus:ring-blue-500">
+                                <option value="">Semua Kategori</option>
+                                <option value="CT">Cuti</option>
+                                <option value="IP">Pulang Awal</option>
+                                <option value="IS">Sakit</option>
+                            </select>
+                        </th>
+                        <th class="py-2 px-4">
+                            <select id="filter-status" onchange="renderTable()"
+                                class="w-full px-2 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-normal focus:outline-none focus:ring-1 focus:ring-blue-500">
+                                <option value="">Semua Status</option>
+                                <option value="Waiting">Menunggu</option>
+                                <option value="Approved">Disetujui</option>
+                                <option value="Rejected">Ditolak</option>
+                            </select>
+                        </th>
+                        <th class="py-2 px-4 text-center">
+                            <button onclick="resetFilters()" title="Reset Semua Filter"
+                                class="px-2.5 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-lg text-xs transition-all">
+                                <i class="fa-solid fa-rotate-right"></i> Reset
+                            </button>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody id="table-body" class="divide-y divide-slate-100 text-sm">
+                    @foreach ($ijinAbsens as $ijinAbsen)
+                        <tr class="hover:bg-slate-50/80 transition-colors data-row"
+                            data-no-id="{{ $ijinAbsen->no . '-' . $ijinAbsen->created_at->format('Ymd') }}"
+                            data-created-at="{{ $ijinAbsen->created_at->format('Y-m-d') }}"
+                            data-nama="{{ $ijinAbsen->nama }}" data-jabatan="{{ $ijinAbsen->jabatan }}"
+                            data-unit-kerja="{{ $ijinAbsen->unit_kerja }}"
+                            data-kategori-izin="{{ $ijinAbsen->kategori_izin }}" data-status="{{ $ijinAbsen->status }}">
+                            <td class="py-4 px-6 text-slate-800">
+                                {{ $ijinAbsen->no . '-' . $ijinAbsen->created_at->format('Ymd') }}</td>
+                            <td class="py-4 px-6 text-slate-800">{{ $ijinAbsen->created_at }}</td>
+                            <td class="py-4 px-6 text-slate-800">{{ $ijinAbsen->nama }}</td>
+                            <td class="py-4 px-6 text-slate-800">{{ $ijinAbsen->jabatan }}</td>
+                            <td class="py-4 px-6 text-slate-800">{{ $ijinAbsen->unit_kerja }}</td>
+                            <td class="py-4 px-6 text-slate-800">
+                                @switch($ijinAbsen->kategori_izin)
+                                    @case('CT')
+                                        Cuti
+                                    @break
+
+                                    @case('IP')
+                                        Izin Pulang Awal
+                                    @break
+
+                                    @case('IS')
+                                        Izin Sakit
+                                    @break
+
+                                    @default
+                                @endswitch
+                            </td>
+                            <td class="py-4 px-6 text-slate-800">
+                                @switch($ijinAbsen->status)
+                                    @case('Rejected')
+                                        <span class="badge badge-danger">Ditolak</span>
+                                    @break
+
+                                    @case('Approved')
+                                        <span class="badge badge-success">Disetujui</span>
+                                    @break
+
+                                    @default
+                                        <span class="badge badge-warning">Menunggu Persetujuan</span>
+                                    @break
+                                @endswitch
+                            </td>
+                            <td class="py-4 px-6 text-center">
+                                <div class="inline-flex items-center gap-1.5 flex-wrap justify-center">
+                                    <button
+                                        onclick="window.location.href='{{ route('b_ijin_absen.detail', ['id' => $ijinAbsen->id]) }}'"
+                                        class="text-white bg-gradient-to-r from-green-500 via-green-600 to-green-700 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-green-300 dark:focus:ring-green-800 font-medium rounded-xl text-xs px-3 py-2 text-center leading-5 shadow-lg shadow-green-500/50 transition"
+                                        aria-label="View Detail">
+                                        <i class="fa-solid fa-eye text-xs"></i> Lihat
+                                    </button>
+                                    @if ($ijinAbsen->status == 'Waiting')
+                                        <button
+                                            onclick="window.location.href='{{ route('b_ijin_absen.validasi', ['id' => $ijinAbsen->id]) }}'"
+                                            class="text-white bg-gradient-to-r from-violet-500 via-violet-600 to-violet-700 shadow-lg shadow-violet-500/50 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-violet-300 dark:focus:ring-violet-800 font-medium rounded-xl text-xs px-3 py-2 text-center leading-5 transition">
+                                            <i class="fa-solid fa-pen-alt text-xs"></i> Validasi
+                                        </button>
+                                    @endif
+                                </div>
+                                {{-- <button
+                                    onclick=""
+                                    class="text-white bg-gradient-to-r from-green-500 via-green-600 to-green-700 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-green-300 dark:focus:ring-green-800 font-medium rounded-xl text-sm px-4 py-2.5 text-center leading-5"
+                                    aria-label="View Detail">
+                                    <i class="fa-solid fa-eye text-xs"></i>
+                                </button>
+                                @if ($ijinAbsen->status == 'Waiting')
+                                    <button onclick=""
+                                        class="text-white bg-gradient-to-r from-violet-500 via-violet-600 to-violet-700 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-violet-300 dark:focus:ring-violet-800 font-medium rounded-xl text-sm px-4 py-2.5 text-center leading-5">
+                                        <i class="fa-solid fa-pen-alt text-xs"></i> Validasi
+                                    </button>
+                                @elseif ($ijinAbsen->status == 'Approved')
+
+                                @endif --}}
+                            </td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+        <div
+            class="p-5 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+            <div id="pagination-info">Menampilkan 1 sampai 10 dari data</div>
+            <div class="flex items-center space-x-1" id="pagination-controls"></div>
+        </div>
+    </div>
+@endsection
+@section('js')
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script>
+        let currentPage = 1;
+        let perPage = 10;
+        let searchQuery = "";
+
+        window.onload = function() {
+            renderTable();
+        };
+
+        function handleSearch() {
+            searchQuery = document.getElementById('search-input').value.toLowerCase();
+            currentPage = 1;
+            renderTable();
+        }
+
+        function changePerPage() {
+            perPage = parseInt(document.getElementById('per-page-select').value);
+            currentPage = 1;
+            renderTable();
+        }
+
+        function changePage(page) {
+            currentPage = page;
+            renderTable();
+        }
+
+        function resetFilters() {
+            document.getElementById('search-input').value = '';
+            document.getElementById('filter-id').value = '';
+            document.getElementById('filter-tanggal').value = '';
+            document.getElementById('filter-nama').value = '';
+            document.getElementById('filter-jabatan').value = '';
+            document.getElementById('filter-unit').value = '';
+            document.getElementById('filter-kategori').value = '';
+            document.getElementById('filter-status').value = '';
+            searchQuery = '';
+            currentPage = 1;
+            renderTable();
+        }
+
+        function renderTable() {
+            const rows = Array.from(document.querySelectorAll('.data-row'));
+
+            // Ambil nilai dari kolom filter thead
+            const fId = document.getElementById('filter-id').value.toLowerCase();
+            const fTgl = document.getElementById('filter-tanggal').value.toLowerCase();
+            const fNama = document.getElementById('filter-nama').value.toLowerCase();
+            const fJabatan = document.getElementById('filter-jabatan').value.toLowerCase();
+            const fUnit = document.getElementById('filter-unit').value.toLowerCase();
+            const fKategori = document.getElementById('filter-kategori').value.toLowerCase();
+            const fStatus = document.getElementById('filter-status').value.toLowerCase();
+
+            // 1. Filter rows
+            const filteredRows = rows.filter(row => {
+                const noId = (row.getAttribute('data-no-id') || '').toLowerCase();
+                const tgl = (row.getAttribute('data-created-at') || '').toLowerCase();
+                const nama = (row.getAttribute('data-nama') || '').toLowerCase();
+                const jabatan = (row.getAttribute('data-jabatan') || '').toLowerCase();
+                const unit = (row.getAttribute('data-unit-kerja') || '').toLowerCase();
+                const kategori = (row.getAttribute('data-kategori-izin') || '').toLowerCase();
+                const status = (row.getAttribute('data-status') || '').toLowerCase();
+
+                // Cek kecocokan pencarian global
+                const matchesGlobal = !searchQuery || noId.includes(searchQuery) || tgl.includes(searchQuery) ||
+                    nama.includes(searchQuery) || jabatan.includes(searchQuery) ||
+                    unit.includes(searchQuery) || kategori.includes(searchQuery) || status.includes(searchQuery);
+
+                // Cek kecocokan per kolom (thead filters)
+                const matchesNoId = !fId || noId.includes(fId);
+                const matchesTgl = !fTgl || tgl.includes(fTgl);
+                const matchesNama = !fNama || nama.includes(fNama);
+                const matchesJabatan = !fJabatan || jabatan.includes(fJabatan);
+                const matchesUnit = !fUnit || unit.includes(fUnit);
+                const matchesKategori = !fKategori || kategori === fKategori;
+                const matchesStatus = !fStatus || status === fStatus;
+
+                return matchesGlobal && matchesNoId && matchesTgl && matchesNama && matchesJabatan && matchesUnit &&
+                    matchesKategori && matchesStatus;
+            });
+
+            // 2. Pagination calculation
+            const totalPages = Math.ceil(filteredRows.length / perPage) || 1;
+            if (currentPage > totalPages) currentPage = totalPages;
+
+            const startIndex = (currentPage - 1) * perPage;
+            const endIndex = startIndex + perPage;
+
+            // 3. Hide / Show rows
+            rows.forEach(row => row.style.display = 'none');
+            const paginatedRows = filteredRows.slice(startIndex, endIndex);
+            paginatedRows.forEach(row => row.style.display = '');
+
+            // Empty state
+            let emptyRow = document.getElementById('empty-row');
+            if (filteredRows.length === 0) {
+                if (!emptyRow) {
+                    emptyRow = document.createElement('tr');
+                    emptyRow.id = 'empty-row';
+                    emptyRow.innerHTML = `
+                    <td colspan="8" class="py-12 text-center text-slate-400">
+                        <i class="fa-solid fa-folder-open text-3xl mb-2 block"></i>
+                        Tidak ada data yang ditemukan.
+                    </td>
+                `;
+                    document.getElementById('table-body').appendChild(emptyRow);
+                }
+                emptyRow.style.display = '';
+            } else if (emptyRow) {
+                emptyRow.style.display = 'none';
+            }
+
+            // 4. Render Info Text
+            const infoText = filteredRows.length === 0 ?
+                "Menampilkan 0 dari 0 data" :
+                `Menampilkan ${startIndex + 1} sampai ${Math.min(endIndex, filteredRows.length)} dari ${filteredRows.length} data`;
+            document.getElementById('pagination-info').textContent = infoText;
+
+            // 5. Render Pagination Controls
+            const paginationControls = document.getElementById('pagination-controls');
+            paginationControls.innerHTML = '';
+
+            // Previous Button
+            const prevBtn = document.createElement('button');
+            prevBtn.innerHTML = `<i class="fa-solid fa-chevron-left text-xs"></i>`;
+            prevBtn.className =
+                `px-3 py-2 rounded-xl border text-sm font-medium transition-all ${currentPage === 1 ? 'bg-slate-50 text-slate-300 border-slate-100 cursor-not-allowed' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}`;
+            prevBtn.disabled = currentPage === 1;
+            prevBtn.onclick = () => changePage(currentPage - 1);
+            paginationControls.appendChild(prevBtn);
+
+            // Page Numbers
+            for (let i = 1; i <= totalPages; i++) {
+                if (i === 1 || i === totalPages || (i >= currentPage - 1 && i <= currentPage + 1)) {
+                    const pageBtn = document.createElement('button');
+                    pageBtn.textContent = i;
+                    pageBtn.className =
+                        `px-3.5 py-2 rounded-xl text-sm font-semibold transition-all ${i === currentPage ? 'bg-blue-600 text-white shadow-md shadow-blue-500/20' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'}`;
+                    pageBtn.onclick = () => changePage(i);
+                    paginationControls.appendChild(pageBtn);
+                } else if (i === currentPage - 2 || i === currentPage + 2) {
+                    const dots = document.createElement('span');
+                    dots.textContent = '...';
+                    dots.className = 'px-2 text-slate-400';
+                    paginationControls.appendChild(dots);
+                }
+            }
+
+            // Next Button
+            const nextBtn = document.createElement('button');
+            nextBtn.innerHTML = `<i class="fa-solid fa-chevron-right text-xs"></i>`;
+            nextBtn.className =
+                `px-3 py-2 rounded-xl border text-sm font-medium transition-all ${currentPage === totalPages || totalPages === 0 ? 'bg-slate-50 text-slate-300 border-slate-100 cursor-not-allowed' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}`;
+            nextBtn.disabled = currentPage === totalPages || totalPages === 0;
+            nextBtn.onclick = () => changePage(currentPage + 1);
+            paginationControls.appendChild(nextBtn);
+        }
+    </script>
+@endsection
