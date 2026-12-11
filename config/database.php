@@ -83,7 +83,7 @@ return [
             ]) : [],
         ],
 
-        'portal_office' => [
+        'simak' => [
             'driver' => 'mysql',
             'url' => env('DATABASE_URL_3'),
             'host' => env('DB_HOST_3', '127.0.0.1'),

@@ -10,7 +10,7 @@ class IjinKeluarMasukPeriod extends Model
 {
     use HasFactory, SoftDeletes;
 
-    protected $connection= 'portal_office';
+    protected $connection= 'simak';
     protected $primaryKey = 'id';
     public $table = 'ijin_keluar_masuk_period';
 

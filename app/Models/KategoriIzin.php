@@ -9,8 +9,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class KategoriIzin extends Model
 {
     use HasFactory,SoftDeletes;
-    protected $connection= 'portal_office';
-    
+    protected $connection= 'simak';
+
     public $table = 'kategori_izin';
     // public $timestamps = false;
     // public $incrementing = false;

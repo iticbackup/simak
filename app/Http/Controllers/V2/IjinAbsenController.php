@@ -142,7 +142,7 @@ class IjinAbsenController extends Controller
                                                         'ijin_absen.status as status',
                                                         'ijin_absen.created_at as created_at',
                                                     ])
-                                                    ->leftJoin('portal_office.ijin_absen_period', function($join) use($tanggalAwal, $tanggalBerakhir){
+                                                    ->leftJoin('itic_simak.ijin_absen_period', function($join) use($tanggalAwal, $tanggalBerakhir){
                                                         if ($tanggalAwal && $tanggalBerakhir) {
                                                             $join->where('ijin_absen_period.tanggal_mulai', $tanggalAwal)
                                                                 ->where('ijin_absen_period.tanggal_berakhir', $tanggalBerakhir);

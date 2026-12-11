@@ -139,7 +139,7 @@ class LemburController extends Controller
                                                 'lemburs.created_at as created_at',
                                                 'lembur_period.status as status_period',
                                             ])
-                                            ->leftJoin('portal_office.lembur_period', function($join) use($tanggalAwal, $tanggalBerakhir){
+                                            ->leftJoin('itic_simak.lembur_period', function($join) use($tanggalAwal, $tanggalBerakhir){
                                                 if ($tanggalAwal && $tanggalBerakhir) {
                                                     $join->where('lembur_period.tanggal_mulai', $tanggalAwal)
                                                         ->where('lembur_period.tanggal_berakhir', $tanggalBerakhir);

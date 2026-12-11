@@ -10,7 +10,7 @@ class LemburPeriod extends Model
 {
     use HasFactory, SoftDeletes;
 
-    protected $connection= 'portal_office';
+    protected $connection= 'simak';
     protected $primaryKey = 'id';
     public $table = 'lembur_period';
 

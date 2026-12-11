@@ -10,7 +10,7 @@ class AbsenOnline extends Model
 {
     use HasFactory, SoftDeletes;
 
-    protected $connection= 'portal_office';
+    protected $connection= 'simak';
     public $table = 'absensi_online';
     protected $dates = ['deleted_at'];
 

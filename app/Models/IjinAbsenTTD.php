@@ -9,8 +9,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class IjinAbsenTTD extends Model
 {
     use HasFactory, SoftDeletes;
-    protected $connection= 'portal_office';
-    
+    protected $connection= 'simak';
+
     protected $primaryKey = 'id';
     public $table = 'ijin_absen_ttd';
     public $incrementing = false;

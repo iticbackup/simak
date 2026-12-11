@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Antrian extends Model
 {
     use HasFactory;
-    protected $connection= 'portal_office';
+    protected $connection= 'simak';
 
     protected $primaryKey = 'id';
     public $table = 'antrian';

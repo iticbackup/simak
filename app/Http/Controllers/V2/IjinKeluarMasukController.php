@@ -141,7 +141,7 @@ class IjinKeluarMasukController extends Controller
                                                                     'ijin_keluar_masuk.created_at as created_at',
                                                                     'ijin_keluar_masuk.updated_at as updated_at',
                                                                 ])
-                                                                ->leftJoin('portal_office.ijin_keluar_masuk_period', function($join) use($tanggalAwal, $tanggalBerakhir){
+                                                                ->leftJoin('itic_simak.ijin_keluar_masuk_period', function($join) use($tanggalAwal, $tanggalBerakhir){
                                                                     if ($tanggalAwal && $tanggalBerakhir) {
                                                                         $join->where('ijin_keluar_masuk_period.tanggal_mulai', $tanggalAwal)
                                                                             ->where('ijin_keluar_masuk_period.tanggal_berakhir', $tanggalBerakhir);
